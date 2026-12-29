@@ -74,6 +74,7 @@ namespace TW.Interaction.Inputs
 
 		private void ActionPerformed(InputAction.CallbackContext context)
 		{
+
 			StopPerforming();
 			if (Provider == null)
 			{

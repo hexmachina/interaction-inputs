@@ -49,10 +49,14 @@ namespace TW.Interaction.Inputs
 			{
 				return;
 			}
-			_canListen = false;
-
-			onCompletedChanged.Invoke(false);
+			var activity = _target.Activities[index];
+			if (activity == null || !activity.enabled)
+			{
+				return;
+			}
 			InteractActivityEvent activityEvent = new() { interactable = _target, activity = _target.Activities[index], user = _operator };
+			_canListen = false;
+			onCompletedChanged.Invoke(false);
 			_operator.StartInteract(activityEvent);
 		}
 
